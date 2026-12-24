@@ -6,9 +6,7 @@ import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useUser } from '@/store/userStore';
 
-const [email, setEmail] = useState('');
-const [lastname, setLastname] = useState('');
-const [firstname, setFirstname] = useState('');
+
 
 
 export default function (){
@@ -20,8 +18,11 @@ export default function (){
 const {email, firstname,lastname, setEmail, setFirstname, setLastname} = useUser((state) => state);
 
 const router =useRouter();
+
     const handleSignin = () => {
   router.push("/(tab)/home");
+    };
+
  const handleGoback = () => {
   router.back();
 };
@@ -46,4 +47,3 @@ const router =useRouter();
 
     );
 };
-}
